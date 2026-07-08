@@ -4,14 +4,15 @@ kind: Kustomization
 namespace: dev
 
 resources:
-  - ../../../bases/go-http-server
+- ../../../bases/go-http-server
 
 images:
-  - name: docker.io/idiots718/go-http-server
-    newTag: dev-latest
+- name: docker.io/idiots718/go-http-server
+  newName: docker.io/idiots718/go-http-server
+  newTag: master
 
 patches:
-  - path: patches/deployment-patch.yaml
-  - path: patches/resource-patch.yaml
-  - path: patches/ingress-patch.yaml
-  - path: patches/hpa-patch.yaml
+- path: patches/deployment-patch.yaml
+- path: patches/resource-patch.yaml
+- path: patches/ingress-patch.yaml
+- path: patches/hpa-patch.yaml
