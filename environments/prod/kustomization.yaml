@@ -7,3 +7,4 @@ kind: Kustomization
 resources:
   # Per-service overlays (Each service has its own namespace, quota, and network policy.)
   # Add new service here
+  - go-http-server
