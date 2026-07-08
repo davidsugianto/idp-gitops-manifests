@@ -135,6 +135,10 @@ jobs:
           for ENV in dev staging prod; do
             echo ""
             echo "📦 Validating: environments/${ENV}"
+            if ! grep -qE '^[[:space:]]+-[[:space:]]' "environments/${ENV}/kustomization.yaml" 2>/dev/null; then
+              echo "⏭️  Skipping: no resources in environments/${ENV}/kustomization.yaml"
+              continue
+            fi
             if ! kustomize build "environments/${ENV}" > /dev/null 2>&1; then
               echo "❌ Kustomize build failed for environments/${ENV}"
               kustomize build "environments/${ENV}" 2>&1 | sed 's/^/  /'
